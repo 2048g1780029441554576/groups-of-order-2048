@@ -9,6 +9,7 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 ## Quick Start
 - **Short overview (recommended first read):** [`Groups_2048_Explained_EN.pdf`](Groups_2048_Explained_EN.pdf)
 - **Full written proof (~197 pages):** [`Proof_Groups_2048_EN.pdf`](Proof_Groups_2048_EN.pdf)
+- **German versions / Deutsche Fassungen:** [`Gruppen_2048_Erklaerung_DE.pdf`](Gruppen_2048_Erklaerung_DE.pdf) (overview), [`Beweis_Gruppen_2048_DE.pdf`](Beweis_Gruppen_2048_DE.pdf) (full proof)
 - **Formal specification & main theorem:** [`Types.lean`](Gruppen2048/Types.lean), [`FinalMeaning.lean`](Gruppen2048/FinalMeaning.lean), [`Schluss.lean`](Gruppen2048/Schluss.lean)
 - **Independent second-kernel verification log:** [`abschluss.log`](abschluss.log)
 - **Complete Lean 4 proof sources (~341 MB compressed, ~7 GB unpacked) & full archive:** see the **[Releases](../../releases)** page (`Beweis_Quellen.tar.zst`, `Beweis_Quellen.tar.zst.ots`).
@@ -43,6 +44,8 @@ This takes roughly 1,700 thread hours. The root file `Gruppen2048.lean` imports 
 - `Beweis_Quellen.tar.zst.ots`: `5218ba16d058b18ee29cce3919baf9d030fc456e09b13afc00dc414475a19286`
 - `Groups_2048_Explained_EN.pdf`: `81720f5aee54c365b69493f901460773081d2ec7a2788cd8382179c849fbc14c`
 - `Proof_Groups_2048_EN.pdf`: `2f3ef30a3bc1f4d5eabfe8e23c658a10b7ae97a55b34e9826dffb410a74dda0b`
+- `Gruppen_2048_Erklaerung_DE.pdf`: `940765994205329b30c1610a59a4f91352a14712466d4650605f4b359f652b17`
+- `Beweis_Gruppen_2048_DE.pdf`: `51c7652b99da87188fdf78158d65ae8d3bbf7567a45bc8a67412686fc547c34f`
 
 ## Transparency
 Both the Lean 4 formalization and the accompanying expositions were created with substantial AI assistance and have not yet undergone human peer review. The formal Lean 4 proof (and its independent `nanoda` verification) is authoritative.
