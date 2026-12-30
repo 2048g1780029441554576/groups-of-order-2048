@@ -50,5 +50,7 @@ This takes roughly 1,700 thread hours. The root file `Gruppen2048.lean` imports 
 ## Transparency
 Both the Lean 4 formalization and the accompanying expositions were created with substantial AI assistance and have not yet undergone human peer review. The formal Lean 4 proof (and its independent `nanoda` verification) is authoritative.
 
+For those who came here via the link on leanprover.zulipchat.com: I was suspended for 1 day for using AI in my posts. In my first post, I used my own words and just had it translated by DeepL, and my AI only gave me the list of files I was supposed to mention. In the second message—which wasn’t important at all—I just wrote about my previous experiments with number sequences and my brother’s AI. That was written entirely by the AI, but that wasn’t important either.
+
 ## License
 Everything in this repository and in its release archive is available under the [Apache License 2.0](LICENSE), the license Mathlib uses.
