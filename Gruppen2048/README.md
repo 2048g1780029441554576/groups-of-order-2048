@@ -4,7 +4,7 @@ This folder contains the general part of the proof, 2,254 files. They stay in on
 
 **Start here:** [`Types`](Types.lean), [`Series`](Series.lean), [`FinalMeaning`](FinalMeaning.lean), [`Progress`](Progress.lean), [`Final`](Final.lean), [`Result`](Result.lean), [`Schluss`](Schluss.lean).
 
-Chapters refer to the [full written proof](../docs/en/Proof_Groups_2048_EN.pdf). A list `[d₁,…,d_c]` is the profile of a group: its successive layers have the orders `2^d₁`, …, `2^d_c`. File names starting with a digit pattern such as `Pc2342…` belong to the generated part and are only in the release archive. Many comments in the files are in German.
+Chapters refer to the [full written proof](../docs/en/Proof_Groups_2048_EN.pdf). A list `[d₁,…,d_c]` is the profile of a group: its successive layers have the orders `2^d₁`, …, `2^d_c`. Files with digits in their names, such as `Pc2342Exact.lean`, belong to the generated part and are only in the release archive. Many comments in the files are in German.
 
 | Topic | File names | Contents | Files |
 |---|---|---|---:|
