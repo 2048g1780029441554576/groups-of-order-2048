@@ -1,0 +1,10 @@
+302830 Module erreicht, 0 ohne gueltiges Kernergebnis []
+Mathlib-Teil: vorhanden
+Axiom propext Aussage wie erlaubt
+Axiom Classical.choice Aussage wie erlaubt
+Axiom Quot.sound Aussage wie erlaubt
+Reihenfolge: alle 21738 Exporte setzen nur vorher Bewiesenes voraus
+Satz Gruppen2048.groups_2048 bewiesen
+Gegenprobe: 21738 Exporte, 37749497 Konstanten, 29284355 bewiesene Saetze, 2317979 davon anderswo benutzt: STIMMIG
+Kerne: 21737 Buendel, davon 1015 mit lean4lean (10833 Module, 2252 allgemeine); fehlende Zweitpruefungen: 0
+LUECKENLOS GEPRUEFT (Kern und Gegenprobe)
