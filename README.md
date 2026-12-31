@@ -44,6 +44,8 @@ lake build
 ```
 This takes roughly 1,700 thread hours. The root file `Gruppen2048.lean` imports `Gruppen2048.Schluss`, which contains `groups_2048` and `#print axioms groups_2048`. The existing build was produced in parts on several machines, not in one clean run from the archive. Files that load the whole proof should start with `module` and use `public import`, otherwise the Linux limit `vm.max_map_count` is too small.
 
+**Resources (estimates).** Most modules need at most about 2.5 GB of RAM, a few close to 5 GB. Total memory therefore depends on the number of parallel jobs. Our build ran with up to 30 threads under a 48 GB limit on a 64 GB machine. Plan for about 250 GB of disk space for the build output. A single uninterrupted build from the archive has not been tested. `comparator` has been run only on the statement-level theorem `numberOfGroups_eq_iff`, not on the complete proof: exporting the whole environment at once was not feasible on our hardware.
+
 ## Verification & Trust Base
 - **Toolchain:** Lean `v4.37.0` and Mathlib `v4.37.0` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`).
 - **Axioms:** Only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Zero occurrences of `sorry`, `native_decide`, `implemented_by`, `ofReduceBool`, or `trustCompiler` across all `302,908` `.lean` files (`71,895,323` lines).
