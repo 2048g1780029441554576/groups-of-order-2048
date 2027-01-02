@@ -15,3 +15,7 @@ All materials are publicly available at the following link: https://github.com/2
 
 I don't know what your view on AI in mathematics is, and I am not very familiar with group theory myself. However, I thought there are surely mathematicians who might find something interesting in the files, which is why I wanted to write to you.
 [...]
+
+---
+
+*Note (added later): In the email as sent, the subtotal for classes 5–10 is too high by one, because class 11 was counted twice. The correct value is 7,145,895. The total is not affected.*

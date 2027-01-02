@@ -15,3 +15,7 @@ Alle Unterlagen sind öffentlich unter folgendem Link abrufbar: https://github.c
 
 Ich weiß nicht, wie Sie zu KI in der Mathematik stehen, und kenne mich selbst mit Gruppen nicht so gut aus. Ich dachte aber, dass es bestimmt Mathematiker gibt, die in den Dateien etwas Interessantes finden könnten – deshalb wollte ich Ihnen schreiben.
 [...]
+
+---
+
+*Anmerkung (nachträglich ergänzt): In der verschickten E-Mail ist die Zwischensumme für die Klassen 5–10 um eins zu hoch, weil Klasse 11 doppelt gezählt wurde. Richtig ist 7.145.895. Die Gesamtzahl ist nicht betroffen.*
