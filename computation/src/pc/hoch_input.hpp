@@ -1,7 +1,6 @@
 #pragma once
 #include "modell.hpp"
 #include <omp.h>
-#include <sys/resource.h>
 struct Profile{
     string name,ref;
     int d,e,c,n;

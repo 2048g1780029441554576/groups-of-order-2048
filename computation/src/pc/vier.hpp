@@ -153,10 +153,9 @@ void four(const Profile& a,const string& prefix){
     parts.close();assert(parts);
     if(a.ref!="-")assert(a.ref==decimal(all.sum));
     double wall=omp_get_wtime()-begin,used=double(clock()-before)/CLOCKS_PER_SEC;
-    rusage ru{};getrusage(RUSAGE_SELF,&ru);
     ostringstream s;s<<a.name<<" "<<decimal(all.sum)<<" "<<a.ref<<" "<<z<<" ";
     all.output(s);
-    s<<" "<<fixed<<setprecision(6)<<used<<" "<<wall<<" "<<ru.ru_maxrss<<" "<<nr<<"\n";
+    s<<" "<<fixed<<setprecision(6)<<used<<" "<<wall<<" "<<0<<" "<<nr<<"\n";
     ofstream out(path+".txt");out<<s.str();out.close();assert(out);
     cout<<s.str()<<flush;
 }
