@@ -1,7 +1,6 @@
 #pragma once
 #include "zentral.hpp"
 #include <omp.h>
-#include <sys/resource.h>
 struct Profile{
     int d,e,h;string ref;
     string name()const{return to_string(d)+to_string(e)+to_string(h);}

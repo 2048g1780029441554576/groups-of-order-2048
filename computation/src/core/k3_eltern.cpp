@@ -44,7 +44,7 @@ void run(const Profile& a){
     U ans=0;u64 ng=0;
     for(auto x:r){assert(x.o&&x.z%x.o==0);inc(ans,x.z/x.o);ng+=x.n;}
     ostringstream s;
-    s<<a.name()<<" "<<decimal(ans)<<" "<<a.ref<<" "<<n<<" "<<ng<<" "<<fixed<<setprecision(5)<<(clock()-before)/double(CLOCKS_PER_SEC)<<" "<<omp_get_wtime()-start<<" "<<mem()<<endl;
+    s<<a.name()<<" "<<decimal(ans)<<" "<<a.ref<<" "<<n<<" "<<ng<<" "<<fixed<<setprecision(5)<<(clock()-before)/double(CLOCKS_PER_SEC)<<" "<<omp_get_wtime()-start<<" "<<0<<endl;
     cout<<s.str()<<flush;if(a.ref!="-")assert(parse(a.ref)==ans);
 
 }

@@ -16,7 +16,6 @@
 #include <vector>
 #include "../bits.hpp"
 #include <omp.h>
-#include <sys/resource.h>
 using namespace std;
 using u32=uint32_t;
 using u64=uint64_t;
@@ -67,7 +66,6 @@ template<class T> struct BasisK{
 };
 inline u64 gl(int n){u64 z=1;for(int i=0;i<n;i++)assert(!__builtin_mul_overflow(z,b2(n)-b2(i),&z));return z;}
 inline double cpu(){timespec t{};assert(!clock_gettime(CLOCK_THREAD_CPUTIME_ID,&t));return t.tv_sec+1.e-9*t.tv_nsec;}
-inline long mem(){rusage ru{};getrusage(RUSAGE_SELF,&ru);return ru.ru_maxrss;}
 template<class F> void spaces(int n,int h,F fun){
     assert(n<31&&h<=8&&h<=n);
     u32 z[8]={};
