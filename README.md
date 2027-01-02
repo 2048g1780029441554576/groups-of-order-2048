@@ -8,6 +8,18 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 
 **How this was made:** The proof, the programs and the texts were produced almost entirely by AI systems under human direction. No mathematician has reviewed them yet. The number does not rest on trusting the AI: Lean checks every step, and [`Challenge.lean`](Challenge.lean) shows on half a page exactly what is proved.
 
+**Computing the number is cheap, proving it is not:** The program in [`computation/`](computation) recomputes the number from scratch in about 24 seconds on a single thread. It needs only a C++ compiler and Python, without GAP or the SmallGroups library. It is a check, not a proof: you have to trust the program and the mathematics behind it. Building the Lean proof takes roughly 1,700 thread hours, because Lean has to justify every step. Short explanation: [English](docs/en/Recomputing_2048_EN.pdf), [Deutsch](docs/de/Nachrechnen_2048_DE.pdf).
+
+## Results at a glance
+| Order | Number of groups | Status |
+|---|---:|---|
+| **2048** = 2¹¹ | **1,780,029,441,554,576** | **proved in Lean** (this repository) |
+| 4096 = 2¹² | 1,058,184,632,723,559,329,137 | computed, [written proof](https://github.com/2048g1780029441554576/groups-of-order-2n-p), not verified in Lean |
+| 8192 = 2¹³ | 28,879,247,138,101,957,041,153,318,843 | computed, [written proof](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas), not verified in Lean |
+| 3072 = 2¹⁰·3 | 3,183,693,114,638 | computed, [written proof](https://github.com/2048g1780029441554576/groups-of-order-2n-p), not verified in Lean |
+| 6144 = 2¹¹·3 | 214,600,161,159,712,839 | computed, [written proof](https://github.com/2048g1780029441554576/groups-of-order-2n-p), not verified in Lean |
+| Further orders and families | see the [third repository](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas) | computed, mostly not verified in Lean |
+
 ## Where to find what
 | | English | Deutsch |
 |---|---|---|
@@ -15,6 +27,10 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 | **Full written proof** | [`Proof_Groups_2048_EN.pdf`](docs/en/Proof_Groups_2048_EN.pdf) (199 pages) | [`Beweis_Gruppen_2048_DE.pdf`](docs/de/Beweis_Gruppen_2048_DE.pdf) (205 Seiten) |
 | **How the proof came about** | [Summary](docs/en/History_Summary_EN.pdf) (2 pages), [detailed chronicle](docs/en/History_Chronicle_EN.pdf) (41 pages) | [Zusammenfassung](docs/de/Entstehung_Zusammenfassung_DE.pdf) (2 Seiten), [ausführliche Chronik](docs/de/Entstehung_Chronik_DE.pdf) (41 Seiten) |
 | **Further orders** | [Orders 2ⁿ·p and 4096](https://github.com/2048g1780029441554576/groups-of-order-2n-p) and [order 8192, formulas and further orders](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas): separate repositories with written proofs; these numbers are mostly **not** verified in Lean. Overview: [Methods and guide to the proofs](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/en/Methods_and_guide_to_the_proofs_EN.pdf) | |
+
+| Computation without Lean | |
+|---|---|
+| [`computation/`](computation) | Program that recomputes the number in seconds, with checks for the orders 2 to 1024 |
 
 | Lean | |
 |---|---|
