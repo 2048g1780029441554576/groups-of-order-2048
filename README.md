@@ -28,7 +28,8 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 | **Short overview** (start here) | [`Groups_2048_Explained_EN.pdf`](docs/en/Groups_2048_Explained_EN.pdf) (12 pages) | [`Gruppen_2048_Erklaerung_DE.pdf`](docs/de/Gruppen_2048_Erklaerung_DE.pdf) (13 Seiten) |
 | **Full written proof** | [`Proof_Groups_2048_EN.pdf`](docs/en/Proof_Groups_2048_EN.pdf) (199 pages) | [`Beweis_Gruppen_2048_DE.pdf`](docs/de/Beweis_Gruppen_2048_DE.pdf) (205 Seiten) |
 | **How the proof came about** | [Summary](docs/en/History_Summary_EN.pdf) (2 pages), [detailed chronicle](docs/en/History_Chronicle_EN.pdf) (41 pages) | [Zusammenfassung](docs/de/Entstehung_Zusammenfassung_DE.pdf) (2 Seiten), [ausführliche Chronik](docs/de/Entstehung_Chronik_DE.pdf) (41 Seiten) |
-| **Further orders** | [Orders 2ⁿ·p and 4096](https://github.com/2048g1780029441554576/groups-of-order-2n-p) and [order 8192, formulas and further orders](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas): separate repositories with written proofs; these numbers are mostly **not** verified in Lean. Overview: [Methods and guide to the proofs](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/en/Methods_and_guide_to_the_proofs_EN.pdf) | [Ordnungen 2ⁿ·p und 4096](https://github.com/2048g1780029441554576/groups-of-order-2n-p) und [Ordnung 8192, Formeln und weitere Ordnungen](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas): eigene Projekte mit ausgeschriebenen Beweisen; diese Zahlen sind größtenteils **nicht** in Lean geprüft. Überblick: [Methoden und Wegweiser zu den Beweisen](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/de/Methoden_und_Wegweiser_zu_den_Beweisen_DE.pdf) |
+| **All results and methods** | [Methods and guide to the proofs](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/en/Methods_and_guide_to_the_proofs_EN.pdf) (18 pages): main ideas for all orders and where to find each proof | [Methoden und Wegweiser](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/de/Methoden_und_Wegweiser_zu_den_Beweisen_DE.pdf) (19 Seiten): die wichtigsten Ideen für alle Ordnungen und wo welcher Beweis steht |
+| **Further orders** (mostly **not** verified in Lean) | [Orders 2ⁿ·p and 4096](https://github.com/2048g1780029441554576/groups-of-order-2n-p), [order 8192 and further orders](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas) | [Ordnungen 2ⁿ·p und 4096](https://github.com/2048g1780029441554576/groups-of-order-2n-p), [Ordnung 8192 und weitere](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas) |
 | **What does a typical group look like?** | [Our exact numbers compared with a 2026 preprint](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/en/Typical_groups.md) on almost all finite groups | [Unsere genauen Zahlen im Vergleich](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/de/Typische_Gruppen.md) mit einem Vorabdruck von 2026 |
 
 | Computation without Lean | |
@@ -46,44 +47,18 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 
 **Found an error or have a question?** Please open an [issue](https://github.com/2048g1780029441554576/groups-of-order-2048/issues). Short hints are welcome, too.
 
-## Repository layout and how to build
-The complete proof has 302,908 `.lean` files, which is too many for a normal Git repository. It is therefore split:
+## Building the Lean proof
+The complete proof has 302,908 `.lean` files. They are in the [release archive](https://github.com/2048g1780029441554576/groups-of-order-2048/releases), not in this repository, and building them takes roughly 1,700 thread hours. `lake build` in this repository checks only the definition of the number and its meaning, **not** the main theorem.
 
-| | Contents | Build |
-|---|---|---|
-| **This repository** | A small Lake project with the definition of `numberOfGroups` and the theorem `numberOfGroups_eq_iff`, which states its meaning in Mathlib terms only. For reading, it also contains the general part of the proof: 2,254 files in [`Gruppen2048/`](Gruppen2048). | `lake exe cache get && lake build` (seconds once Mathlib is available) |
-| **Release archive** [`Beweis_Quellen.tar.zst`](https://github.com/2048g1780029441554576/groups-of-order-2048/releases/download/v1.0/Beweis_Quellen.tar.zst) (358 MB, on the [Releases](https://github.com/2048g1780029441554576/groups-of-order-2048/releases) page, not in the file list above) | The complete Lake project with all proof files, including its own `lean-toolchain`, `lakefile.toml` and `lake-manifest.json`. | see [below](#building-the-complete-proof) |
-
-`lake build` in this repository does **not** check the main theorem. It builds only `Types.lean` and `FinalMeaning.lean`. Many of the other files import generated calculation steps (about 300,000 files) that exist only in the release archive, so they are here for reading and cannot be built from this repository alone.
-
-`lake env lean Challenge.lean` checks that the main statement is well formed. This file contains only the statement, so that it can be read on its own, with the placeholder `sorry` where the proof would go. **The complete proof contains no `sorry`.** `Solution.lean` has the same statement with its proof. It needs the complete build: copy it into the unpacked release project and, after `lake build`, run `lake env lean Solution.lean`. This checks the derivation and prints the axioms used.
-
-### Building the complete proof
-Download the archive from the [Releases](https://github.com/2048g1780029441554576/groups-of-order-2048/releases) page, then:
-```bash
-tar --zstd -xf Beweis_Quellen.tar.zst
-cd Gruppen2048_Lean
-lake exe cache get
-lake build
-```
-This takes roughly 1,700 thread hours. The root file `Gruppen2048.lean` imports `Gruppen2048.Schluss`, which contains `groups_2048` and `#print axioms groups_2048`. The existing build was produced in parts on several machines, not in one clean run from the archive. Files that load the whole proof should start with `module` and use `public import`, otherwise the Linux limit `vm.max_map_count` is too small.
-
-**Resources (estimates).** Most modules need at most about 2.5 GB of RAM, a few close to 5 GB. Total memory therefore depends on the number of parallel jobs. Our build ran with up to 30 threads under a 48 GB limit on a 64 GB machine. Plan for about 250 GB of disk space for the build output. A single uninterrupted build from the archive has not been tested. `comparator` has been run only on the statement-level theorem `numberOfGroups_eq_iff`, not on the complete proof: exporting the whole environment at once was not feasible on our hardware.
+[`BUILD.md`](BUILD.md) has the instructions, the memory and disk space needed, and the SHA-256 checksums.
 
 ## Verification & Trust Base
 - **Toolchain:** Lean `v4.37.0` and Mathlib `v4.37.0` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`).
 - **Axioms:** Only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Zero occurrences of `sorry`, `native_decide`, `implemented_by`, `ofReduceBool`, or `trustCompiler` across all `302,908` `.lean` files (`71,895,323` lines).
 - **Independent kernel check (`nanoda` / `lean4lean`):** Fully checked with `nanoda` (`302,904` modules checked, `302,830` transitively reached, `0` failures, `21,738` exports, `29,284,355` proved theorems), with `1,015` bundles (`10,833` modules) additionally checked with `lean4lean`. See [`abschluss.log`](verification/abschluss.log).
 - **Limitation of this second check (found 2 January 2027):** The exports were checked one by one, and our own script then checked that they fit together. That script could be fooled by a specially constructed name containing a null character. We found this ourselves and fixed the script, but the run was not repeated because the compiled files no longer exist. We have no sign that the proof is affected: none of the `302,908` `.lean` files in the release archive contains a null character, a quoted name (`«…»`) or the usual commands for adding declarations directly (`addDecl`). The check by Lean's own kernel during the build does not use this script.
+- **Not done:** `comparator` was run only on the statement-level theorem `numberOfGroups_eq_iff`, not on the complete proof, which was too large to export at once ([details](BUILD.md#building-the-complete-proof)).
 - **OpenTimestamps proof:** `Beweis_Quellen.tar.zst.ots` is confirmed in Bitcoin block `982295` (30 December 2026).
-
-## SHA-256 Checksums
-- `Beweis_Quellen.tar.zst`: `4392abb12691828e6adf12dec3eee44e8d1318dfdcc8d1b5dc84f20a4b126722`
-- `Beweis_Quellen.tar.zst.ots`: `5218ba16d058b18ee29cce3919baf9d030fc456e09b13afc00dc414475a19286`
-- `docs/en/Groups_2048_Explained_EN.pdf`: `81720f5aee54c365b69493f901460773081d2ec7a2788cd8382179c849fbc14c`
-- `docs/en/Proof_Groups_2048_EN.pdf`: `2f3ef30a3bc1f4d5eabfe8e23c658a10b7ae97a55b34e9826dffb410a74dda0b`
-- `docs/de/Gruppen_2048_Erklaerung_DE.pdf`: `940765994205329b30c1610a59a4f91352a14712466d4650605f4b359f652b17`
-- `docs/de/Beweis_Gruppen_2048_DE.pdf`: `51c7652b99da87188fdf78158d65ae8d3bbf7567a45bc8a67412686fc547c34f`
 
 ## Transparency
 The formal Lean 4 proof, together with its independent `nanoda` verification, is authoritative. If a derivation in one of the PDFs contains an error, the Lean proof is not affected.
