@@ -21,10 +21,17 @@ jobs:
         run: lake env lean Challenge.lean
   computation:
     # Recomputes the number without Lean, and the smaller orders as a test.
-    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - run: sudo apt-get update && sudo apt-get install -y time g++
-      - run: python3 run.py -j 4 --check --cross
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: g++ --version
+      - run: python run.py -j 4 --check --cross
         working-directory: computation
