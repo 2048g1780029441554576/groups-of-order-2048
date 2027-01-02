@@ -34,6 +34,7 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 | Computation without Lean | |
 |---|---|
 | [`computation/`](computation) | Program that recomputes the number in seconds, with checks for the orders 2 to 1024 |
+| [`random-group/`](random-group) | Program that chooses a group of order 2048 (or a smaller power of 2) at random, every isomorphism type with the same probability |
 
 | Lean | |
 |---|---|
