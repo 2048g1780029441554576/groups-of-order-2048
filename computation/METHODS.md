@@ -79,8 +79,7 @@ profile or every assumption in the census.
 An extra validation run checked all 8,816,699 parent orbits by full cubic
 elimination, including those normally discarded after the fast rank test.
 It produced the same 167,968 retained parents. In a separate corruption test,
-duplicating a quadratic form in a parent failed both the restart hash check
-and the kernel dimension check. A generic x86-64 build with BMI2 disabled
+duplicating a quadratic form in a parent was caught by the kernel dimension check. A generic x86-64 build with BMI2 disabled
 also passed the complete checks.
 
 In `measurements.csv`, "previous" is an unpublished earlier version that read its

@@ -1,25 +1,31 @@
 #!/usr/bin/env python3
 """Count the groups of order 2048 from source, one number per profile."""
-import argparse,os,signal,sys,time
+import argparse,os,shutil,sys,time
 from collections import defaultdict
 from pathlib import Path
 sys.dont_write_bytecode=True
 os.chdir(Path(__file__).resolve().parent)
 sys.path.insert(0,str(Path('src').resolve()))
-from engine import setup,signature,write,Scheduler,W,B
+from engine import write,Scheduler,W,L,B,WINDOWS
 from plan import read_checks,profile,route,code,name,initialise,second
 
 KERNELS={'orbits':'parents/orbits','graph':'core/k3_eltern','sym':'pc/sym','pc':'pc/anbau'}
 
+CXX=os.environ.get('CXX','g++')
+
+def binary(k):return B/(k+('.exe' if WINDOWS else ''))
+
 def compile_cmd(k):
     opt='-Og' if k=='sym' else '-O1'
-    return ['g++','-std=c++20',opt,'-fno-exceptions','-march=native','-fopenmp',
-            '-fno-strict-aliasing',f'src/{KERNELS[k]}.cpp','-o',B/k]
+    # On Windows, GCC does not align the stack for AVX. A static program needs no extra DLLs.
+    extra=['-mno-avx','-static','-Wl,--stack,67108864'] if WINDOWS else []
+    return [CXX,'-std=c++20',opt,'-fno-exceptions','-march=native','-fopenmp',
+            '-fno-strict-aliasing',*extra,f'src/{KERNELS[k]}.cpp','-o',binary(k)]
 
 def parent_counts(s,key,threads,d):
     # Keep only the number of orbits before filtering for prolongations.
     # In check mode we can compare this with an independent Burnside sum.
-    _,err=s.call(key,[B/'orbits',d],threads)
+    _,err=s.call(key,[binary('orbits'),d],threads)
     counts={}
     for line in err.read_text().splitlines():
         if line.startswith('polar '):continue
@@ -32,19 +38,18 @@ def parent_counts(s,key,threads,d):
 def prepare(s,rows):
     """Compile, generate parent orbits and compress stabilizer sums."""
     py=[sys.executable,'-B']
-    def cmd(key,argv,deps=(),*,out=None,files=(),mb=256,pri=50):
-        s.register(key,lambda k,t:s.call(k,argv,t,out=out) and None,deps,1,mb,pri,list(files)+([out] if out else []))
+    def cmd(key,argv,deps=(),*,out=None,pri=50):
+        s.register(key,lambda k,t:s.call(k,argv,t,out=out) and None,deps,1,pri)
     for k in KERNELS:
-        cmd('cc-'+k,compile_cmd(k),files=[B/k],mb=420,pri=99 if k=='orbits' else 80 if k in ('pc','graph') else 60)
-    s.register('plans',lambda k,t:initialise(rows),(),1,256,95,[W/f for f in 'plan module k3_gl k3_plan eins_plan'.split()])
+        cmd('cc-'+k,compile_cmd(k),pri=99 if k=='orbits' else 80 if k in ('pc','graph') else 60)
+    s.register('plans',lambda k,t:initialise(rows),(),1,95)
     cmd('gl10',py+['src/gl.py','10'],out=W/'e_gl')
     cmd('gl8',py+['src/gl.py','8'],out=W/'gl')
     for d in range(2,8):
-        files=[W/f'p{d}{e}' for e in range(2,min(d*(d+1)//2,9-d)+1)]
         k=f'parents-{d}'
         s.register(k,lambda k,t,d=d:parent_counts(s,k,t,d),
-                   ['cc-orbits'],4 if d in (5,6) and s.args.threads>=8 else 1,160,98 if d==5 else 97,files)
-        cmd(f'classes-{d}',[B/'orbits',d,'classes'],[k,'plans'],out=W/f'c{d}',pri=98)
+                   ['cc-orbits'],4 if d in (5,6) and s.threads>=8 else 1,98 if d==5 else 97)
+        cmd(f'classes-{d}',[binary('orbits'),d,'classes'],[k,'plans'],out=W/f'c{d}',pri=98)
 
 def count(s,rows,route=route,stage='count-'):
     """Register the counting jobs. Return {profile: job}."""
@@ -63,13 +68,13 @@ def count(s,rows,route=route,stage='count-'):
         else:
             exe={'fast':'pc','symbolic':'pc','four':'pc','line':'sym'}.get(m,m)
             need.append('cc-'+exe);d,e=p[:2]
-            if m=='line':args=[B/exe,f'{d},{e}',1];need.append('gl10')
+            if m=='line':args=[binary(exe),f'{d},{e}',1];need.append('gl10')
             elif m=='sym':
-                args=[B/exe,d,e,1];need.append('gl8')
+                args=[binary(exe),d,e,1];need.append('gl8')
             else:
                 need.append(f'classes-{d}')
                 env['DIMS']=g
-                args=[B/exe,{'graph':'k3_graph_','four':'four_'}.get(m,'hoch_'+m+'_'),' '.join(map(code,pp))]
+                args=[binary(exe),{'graph':'k3_graph_','four':'four_'}.get(m,'hoch_'+m+'_'),' '.join(map(code,pp))]
         # The contribution from a cyclic third term of the series is
         # independent of the number of trailing ones, from two onwards.
         cyclic=m=='fast' and stage=='count-'
@@ -79,7 +84,7 @@ def count(s,rows,route=route,stage='count-'):
             assert all(p[0]>=3 and p[1]>=2 and max(p[2:])==1 for p in pp)
             mod=f'module-{d}{e}';need.append(mod)
             def module(k,t,d=d,e=e):
-                a=one(s.call(k,[B/'sym',d,e,1,'module'])[1],'Modul')
+                a=one(s.call(k,[binary('sym'),d,e,1,'module'])[1],'Modul')
                 assert list(map(int,a[1:3]))==[d,e]
                 return int(a[3])
             if mod not in s.jobs:s.register(mod,module,['cc-sym','gl8'],priority=83)
@@ -106,23 +111,22 @@ def count(s,rows,route=route,stage='count-'):
         heavy=(m,g) in {('graph','54'),('four','44'),('four','53'),('symbolic','34'),
                         ('symbolic','43'),('fast','42'),('fast','52')}
         priority=85 if heavy else 70 if g in ('53','44','43') else 45
-        s.register(key,run,need,nt if s.args.threads>=8 else 1,130,priority)
+        s.register(key,run,need,nt if s.threads>=8 else 1,priority)
         for p in pp:where[p]=key
     return where
 
 def main():
     a=argparse.ArgumentParser(description=__doc__)
     a.add_argument('-j','--threads',type=int,default=min(8,os.cpu_count() or 1))
-    a.add_argument('--ram',type=int,default=4,help='memory budget in GiB')
     a.add_argument('--check',action='store_true',help='also count the orders 2 to 1024 and compare with the known numbers')
     a.add_argument('--cross',action='store_true',help='count the longer profiles by a second method as well')
-    a.add_argument('--no-library',action='store_true',help='generate all parents directly (now always enabled)')
     a=a.parse_args()
-    if a.threads<1 or a.ram<1:sys.exit('need at least one thread and 1 GiB')
-
-    guard=setup();signal.signal(signal.SIGTERM,lambda *x:sys.exit(143));signature(a)
+    if a.threads<1:sys.exit('need at least one thread')
+    if not shutil.which(CXX):sys.exit('No C++ compiler found. Install g++ (see README.md) or set CXX to its name.')
+    # Every run starts from nothing.
+    for p in (B,W,L):shutil.rmtree(p,ignore_errors=True);p.mkdir()
     rows=[p for n in (range(1,12) if a.check else [11]) for p in profile(n)]
-    s=Scheduler(a);prepare(s,rows);where=count(s,rows)
+    s=Scheduler(a.threads);prepare(s,rows);where=count(s,rows)
     again=count(s,[p for p in rows if second(p)],second,'cross-') if a.cross else {}
     need=set();todo=[*where.values(),*again.values()]
     while todo:
