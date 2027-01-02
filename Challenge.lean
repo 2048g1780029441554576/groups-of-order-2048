@@ -7,6 +7,10 @@ public import Mathlib.SetTheory.Cardinal.Finite
 # The number of groups of order 2048
 
 The statement uses only notions from Lean core and Mathlib.
+
+This file contains only the statement, so that it can be read on its own. The `sorry` below is a
+placeholder. `Solution.lean` proves the same statement from the complete proof, which contains
+no `sorry`.
 -/
 
 public section

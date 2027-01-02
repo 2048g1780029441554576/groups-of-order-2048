@@ -51,7 +51,7 @@ The complete proof has 302,908 `.lean` files, which is too many for a normal Git
 
 `lake build` in this repository does **not** check the main theorem. It builds only `Types.lean` and `FinalMeaning.lean`. Many of the other files import generated calculation steps (about 300,000 files) that exist only in the release archive, so they are here for reading and cannot be built from this repository alone.
 
-`lake env lean Challenge.lean` checks that the main statement is well formed (its proof is `sorry` by design). `Solution.lean` needs the complete build: copy it into the unpacked release project and, after `lake build`, run `lake env lean Solution.lean`. It proves the same statement and prints the axioms used.
+`lake env lean Challenge.lean` checks that the main statement is well formed. This file contains only the statement, so that it can be read on its own, with the placeholder `sorry` where the proof would go. **The complete proof contains no `sorry`.** `Solution.lean` has the same statement with its proof. It needs the complete build: copy it into the unpacked release project and, after `lake build`, run `lake env lean Solution.lean`. This checks the derivation and prints the axioms used.
 
 ### Building the complete proof
 Download the archive from the [Releases](https://github.com/2048g1780029441554576/groups-of-order-2048/releases) page, then:
