@@ -13,6 +13,7 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 |---|---|---|
 | **Short overview** (start here) | [`Groups_2048_Explained_EN.pdf`](docs/en/Groups_2048_Explained_EN.pdf) (12 pages) | [`Gruppen_2048_Erklaerung_DE.pdf`](docs/de/Gruppen_2048_Erklaerung_DE.pdf) (13 Seiten) |
 | **Full written proof** | [`Proof_Groups_2048_EN.pdf`](docs/en/Proof_Groups_2048_EN.pdf) (199 pages) | [`Beweis_Gruppen_2048_DE.pdf`](docs/de/Beweis_Gruppen_2048_DE.pdf) (205 Seiten) |
+| **How the proof came about** | [Summary](docs/en/History_Summary_EN.pdf) (2 pages), [detailed chronicle](docs/en/History_Chronicle_EN.pdf) (41 pages) | [Zusammenfassung](docs/de/Entstehung_Zusammenfassung_DE.pdf) (2 Seiten), [ausführliche Chronik](docs/de/Entstehung_Chronik_DE.pdf) (41 Seiten) |
 | **Further orders** | [Orders 2ⁿ·p and 4096](https://github.com/2048g1780029441554576/groups-of-order-2n-p) and [order 8192, formulas and further orders](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas): separate repositories with written proofs; these numbers are mostly **not** verified in Lean. Overview: [Methods and guide to the proofs](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas/blob/main/docs/en/Methods_and_guide_to_the_proofs_EN.pdf) | |
 
 | Lean | |
