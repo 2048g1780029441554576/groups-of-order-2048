@@ -74,6 +74,7 @@ This takes roughly 1,700 thread hours. The root file `Gruppen2048.lean` imports 
 - **Toolchain:** Lean `v4.37.0` and Mathlib `v4.37.0` (`b19a33db3379b26e9dd8e640ee93c4f0548fca0a`).
 - **Axioms:** Only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Zero occurrences of `sorry`, `native_decide`, `implemented_by`, `ofReduceBool`, or `trustCompiler` across all `302,908` `.lean` files (`71,895,323` lines).
 - **Independent kernel check (`nanoda` / `lean4lean`):** Fully checked with `nanoda` (`302,904` modules checked, `302,830` transitively reached, `0` failures, `21,738` exports, `29,284,355` proved theorems), with `1,015` bundles (`10,833` modules) additionally checked with `lean4lean`. See [`abschluss.log`](verification/abschluss.log).
+- **Limitation of this second check (found 2 January 2027):** The exports were checked one by one, and our own script then checked that they fit together. That script could be fooled by a specially constructed name containing a null character. We found this ourselves and fixed the script, but the run was not repeated because the compiled files no longer exist. We have no sign that the proof is affected: none of the `302,908` `.lean` files in the release archive contains a null character, a quoted name (`«…»`) or the usual commands for adding declarations directly (`addDecl`). The check by Lean's own kernel during the build does not use this script.
 - **OpenTimestamps proof:** `Beweis_Quellen.tar.zst.ots` is confirmed in Bitcoin block `982295` (30 December 2026).
 
 ## SHA-256 Checksums
