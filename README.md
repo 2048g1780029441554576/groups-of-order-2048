@@ -6,7 +6,9 @@
 
 groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / [A000679](https://oeis.org/A000679)(11)).
 
-**How this was made:** The proof, the programs and the texts were produced almost entirely by AI systems under human direction. No mathematician has reviewed them yet. The number does not rest on trusting the AI: Lean checks every step, and [`Challenge.lean`](Challenge.lean) shows on half a page exactly what is proved.
+**Three related projects:** **Order 2048, with Lean proof** (this one) · [Orders 2ⁿ·p and 4096](https://github.com/2048g1780029441554576/groups-of-order-2n-p) · [Order 8192, formulas and further orders](https://github.com/2048g1780029441554576/groups-of-order-8192-and-formulas)
+
+**How this was made:** The proof, the programs and the texts were produced almost entirely by AI systems under human direction. No mathematician has reviewed them yet. The number does not rest on trusting the AI: Lean checks every step, and [`Challenge.lean`](Challenge.lean) shows on half a page exactly what is proved. As far as we know, nobody outside this project has repeated the full Lean build yet.
 
 **Computing the number is cheap, proving it is not:** The program in [`computation/`](computation) recomputes the number from scratch in about 24 seconds on a single thread. It needs only a C++ compiler and Python, without GAP or the SmallGroups library. It is a check, not a proof: you have to trust the program and the mathematics behind it. Building the Lean proof takes roughly 1,700 thread hours, because Lean has to justify every step. Short explanation: [English](docs/en/Recomputing_2048_EN.pdf), [Deutsch](docs/de/Nachrechnen_2048_DE.pdf).
 
@@ -40,6 +42,8 @@ groups of order `2048 = 2^11` (OEIS [A000001](https://oeis.org/A000001)(2048) / 
 | [`Gruppen2048/`](Gruppen2048) | General part of the proof, 2,254 files, [sorted by topic](Gruppen2048/README.md) |
 | [Releases](https://github.com/2048g1780029441554576/groups-of-order-2048/releases) | Complete Lean sources, [`Beweis_Quellen.tar.zst`](https://github.com/2048g1780029441554576/groups-of-order-2048/releases/download/v1.0/Beweis_Quellen.tar.zst) (358 MB, about 7 GB unpacked), and its timestamp |
 | [`verification/abschluss.log`](verification/abschluss.log) | Log of the independent check with a second kernel |
+
+**Found an error or have a question?** Please open an [issue](https://github.com/2048g1780029441554576/groups-of-order-2048/issues). Short hints are welcome, too.
 
 ## Repository layout and how to build
 The complete proof has 302,908 `.lean` files, which is too many for a normal Git repository. It is therefore split:
